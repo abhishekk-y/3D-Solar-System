@@ -73,9 +73,10 @@ outlinePass.hiddenEdgeColor.set(0x190a05);
 composer.addPass(outlinePass);
 
 // ******  BLOOM PASS  ******
-const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1, 0.4, 0.85);
-bloomPass.threshold = 1;
-bloomPass.radius = 0.9;
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 2.0, 0.4, 0.85);
+bloomPass.threshold = 0.1;
+bloomPass.radius = 1.5;
+bloomPass.strength = 2.5;
 composer.addPass(bloomPass);
 
 // ****** AMBIENT LIGHT ******
@@ -103,7 +104,7 @@ customContainer.appendChild(gui.domElement);
 const settings = {
   accelerationOrbit: 1,
   acceleration: 1,
-  sunIntensity: 1.9
+  sunIntensity: 3.0
 };
 
 gui.add(settings, 'accelerationOrbit', 0, 10).onChange(value => {
@@ -233,6 +234,17 @@ sunMat = new THREE.MeshStandardMaterial({
 });
 const sun = new THREE.Mesh(sunGeom, sunMat);
 scene.add(sun);
+
+// Sun outer glow (corona effect)
+const sunGlowGeom = new THREE.SphereGeometry(sunSize * 1.15, 32, 20);
+const sunGlowMat = new THREE.MeshBasicMaterial({
+  color: 0xFFDD44,
+  transparent: true,
+  opacity: 0.3,
+  side: THREE.BackSide
+});
+const sunGlow = new THREE.Mesh(sunGlowGeom, sunGlowMat);
+scene.add(sunGlow);
 
 //point light in the sun
 const pointLight = new THREE.PointLight(0xFDFFD3, 1200, 400, 1.4);
